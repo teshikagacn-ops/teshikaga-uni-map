@@ -1,0 +1,878 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f5f1e8">
+<title>TESHIKAGA JOURNEY | 弟子屈町を旅する2日間</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+:root {
+  --paper: #f5f1e8;
+  --ink: #283d38;
+  --green: #587568;
+  --sage: #a7b7a1;
+  --orange: #c77c52;
+  --blue: #9dbdc0;
+  --muted: #777b70;
+  --line: #d9d4c8;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Noto Sans JP', sans-serif;
+  line-height: 1.8;
+}
+a { color: inherit; text-decoration: none; }
+button { font: inherit; cursor: pointer; }
+
+.container {
+  width: min(1100px, 90%);
+  margin: auto;
+}
+
+.eyebrow {
+  font-family: 'Playfair Display', serif;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--orange);
+  font-size: 12px;
+}
+
+header {
+  height: 75px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  padding: 0 5%;
+}
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  letter-spacing: .08em;
+  font-weight: 700;
+}
+.logo span { color: var(--orange); }
+nav {
+  display: flex;
+  gap: 30px;
+  font-size: 12px;
+  color: var(--muted);
+}
+nav a:hover { color: var(--orange); }
+
+.hero {
+  min-height: 650px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 35px;
+  padding: 65px 0;
+}
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(52px, 7vw, 90px);
+  line-height: 1.04;
+  font-weight: 500;
+  margin: 20px 0;
+  letter-spacing: -.04em;
+}
+.hero h1 span {
+  color: var(--orange);
+  font-style: italic;
+}
+.hero-text {
+  font-size: 14px;
+  color: var(--muted);
+  max-width: 410px;
+}
+.hero-image {
+  position: relative;
+  height: 470px;
+  overflow: hidden;
+  border-radius: 48% 48% 4px 4px;
+  background: #aabeb0;
+}
+.hero-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.hero-tag {
+  position: absolute;
+  bottom: 25px;
+  left: -18px;
+  background: var(--paper);
+  padding: 15px 22px;
+  font-family: 'Playfair Display', serif;
+  font-size: 17px;
+  transform: rotate(-4deg);
+  box-shadow: 0 5px 20px #0001;
+}
+.hero-number {
+  font-family: 'Playfair Display', serif;
+  font-size: 13px;
+  letter-spacing: .1em;
+  color: var(--muted);
+  margin-top: 35px;
+}
+
+.intro {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 75px 0;
+  text-align: center;
+}
+.intro h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(30px, 4vw, 47px);
+  font-weight: 500;
+  margin: 15px 0;
+}
+.intro p {
+  max-width: 650px;
+  margin: 20px auto 0;
+  color: #d2d9d1;
+  font-size: 14px;
+}
+
+.section { padding: 95px 0; }
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  margin-bottom: 40px;
+}
+.section-heading h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 43px;
+  font-weight: 500;
+  margin: 5px 0;
+}
+.section-heading p {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.day-switch {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 35px;
+}
+.day-btn {
+  border: 1px solid var(--line);
+  background: transparent;
+  padding: 10px 25px;
+  color: var(--ink);
+  transition: .2s;
+}
+.day-btn.active, .day-btn:hover {
+  background: var(--ink);
+  color: white;
+}
+.day-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 25px;
+  margin-bottom: 20px;
+}
+.day-content { display: none; }
+.day-content.active { display: block; }
+
+.timeline {
+  border-left: 1px solid var(--line);
+  margin-left: 12px;
+  padding-left: 30px;
+}
+.stop {
+  position: relative;
+  display: grid;
+  grid-template-columns: 130px 1fr;
+  gap: 25px;
+  padding: 0 0 42px;
+}
+.stop::before {
+  content: '';
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  background: var(--orange);
+  border-radius: 50%;
+  left: -36px;
+  top: 8px;
+}
+.stop-time {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px;
+  color: var(--orange);
+}
+.stop h3 { margin: 0 0 5px; font-size: 19px; }
+.stop p { margin: 0; font-size: 13px; color: var(--muted); }
+.stop .meta {
+  font-size: 11px;
+  margin-top: 9px;
+  color: var(--green);
+}
+.stop button {
+  border: none;
+  background: none;
+  padding: 0;
+  color: var(--orange);
+  font-size: 12px;
+  margin-top: 8px;
+}
+
+.map-section {
+  background: #e9e8dc;
+  padding: 90px 0;
+}
+.map-section .section-heading { margin-bottom: 20px; }
+.map-note {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 30px;
+}
+.map-wrap {
+  background: #f6f3e9;
+  padding: 15px;
+  border-radius: 5px;
+  box-shadow: 0 10px 35px #283d3810;
+}
+.map-svg {
+  width: 100%;
+  display: block;
+  height: auto;
+}
+.map-label {
+  font-size: 13px;
+  font-weight: 600;
+  fill: #344a40;
+}
+.map-sub {
+  font-size: 10px;
+  fill: #68786b;
+}
+.map-point { cursor: pointer; }
+.map-point circle {
+  stroke: white;
+  stroke-width: 3;
+  transition: .2s;
+}
+.map-point:hover circle { r: 13; }
+.map-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 15px 10px 5px;
+  font-size: 11px;
+  color: var(--muted);
+}
+.dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  margin-right: 6px;
+}
+.spots-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+.spot-card {
+  cursor: pointer;
+  transition: .25s;
+}
+.spot-card:hover { transform: translateY(-5px); }
+.spot-card img {
+  width: 100%;
+  aspect-ratio: 4/3;
+  object-fit: cover;
+}
+.spot-card .spot-info { padding: 15px 2px; }
+.spot-card small {
+  color: var(--orange);
+  font-size: 10px;
+  letter-spacing: .12em;
+}
+.spot-card h3 { font-size: 18px; margin: 5px 0; }
+.spot-card p { color: var(--muted); font-size: 12px; margin: 0; }
+
+.local-box {
+  background: #e4e8df;
+  padding: 55px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+.local-box h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 38px;
+  line-height: 1.3;
+  font-weight: 500;
+}
+.local-box p { font-size: 13px; color: #59695f; }
+.local-box img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+}
+
+.tips {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 20px;
+}
+.tip {
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+}
+.tip h3 { font-size: 15px; }
+.tip p { font-size: 12px; color: var(--muted); }
+
+footer {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 65px 0 30px;
+}
+.footer-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 38px;
+}
+footer p { font-size: 11px; color: #c0c9c0; }
+.footer-bottom {
+  margin-top: 50px;
+  padding-top: 20px;
+  border-top: 1px solid #ffffff30;
+  font-size: 10px;
+  color: #b8c3b8;
+}
+
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: #18241ed9;
+  z-index: 100;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.modal.open { display: flex; }
+.modal-box {
+  background: var(--paper);
+  width: min(520px, 100%);
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+}
+.modal-box img {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+}
+.modal-body { padding: 25px; }
+.modal-body h2 { font-family: 'Playfair Display',serif; font-size: 30px; margin: 5px 0; }
+.modal-body p { font-size: 13px; color: var(--muted); }
+.close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  border: none;
+  background: white;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  font-size: 20px;
+}
+.notice {
+  font-size: 10px;
+  color: var(--muted);
+  margin-top: 35px;
+  border-top: 1px solid var(--line);
+  padding-top: 15px;
+}
+
+@media(max-width:700px) {
+  header { height: 65px; }
+  nav { gap: 12px; font-size: 10px; }
+  .logo { font-size: 16px; }
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 50px 0;
+  }
+  .hero-image { height: 350px; margin: 0 10px; }
+  .hero h1 { font-size: 64px; }
+  .section { padding: 65px 0; }
+  .section-heading { display: block; }
+  .section-heading h2 { font-size: 35px; }
+  .stop { grid-template-columns: 75px 1fr; gap: 12px; }
+  .stop-time { font-size: 15px; }
+  .stop h3 { font-size: 16px; }
+  .spots-grid { grid-template-columns: 1fr 1fr; gap: 15px; }
+  .local-box { grid-template-columns: 1fr; padding: 30px; }
+  .local-box img { height: 220px; }
+  .tips { grid-template-columns: 1fr; }
+  .map-wrap { padding: 5px; }
+  .map-label { font-size: 15px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <a href="#" class="logo">TESHIKAGA<span>.</span></a>
+  <nav>
+    <a href="#journey">JOURNEY</a>
+    <a href="#map">MAP</a>
+    <a href="#spots">SPOTS</a>
+  </nav>
+</header>
+
+<main>
+<section class="container hero">
+  <div>
+    <div class="eyebrow">A LOCAL JOURNEY IN HOKKAIDO</div>
+    <h1>Discover<br>the <span>local</span><br>life.</h1>
+    <p class="hero-text">
+      観光地を巡るだけじゃない。<br>
+      町の人、食、文化、そして日常。<br>
+      北海道・弟子屈町で、地域の暮らしに出会う2日間。
+    </p>
+    <div class="hero-number">01 — 02 DAYS / TESHIKAGA, HOKKAIDO</div>
+  </div>
+  <div class="hero-image">
+    <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1000&q=85" alt="北海道の自然風景">
+    <div class="hero-tag">Find your own Teshikaga.</div>
+  </div>
+</section>
+
+<section class="intro">
+  <div class="container">
+    <div class="eyebrow" style="color:#dba27c">NOT JUST SIGHTSEEING</div>
+    <h2>旅するように、暮らしを知る。</h2>
+    <p>
+      弟子屈町には、湖や山の絶景だけでなく、温泉とともにある暮らし、
+      地元の食、地域の人々が育んできた文化があります。
+      少しだけ足を止めて、この町の日常をのぞいてみませんか。
+    </p>
+  </div>
+</section>
+
+<section class="section container" id="journey">
+  <div class="section-heading">
+    <div>
+      <div class="eyebrow">YOUR TWO-DAY TRIP</div>
+      <h2>Travel itinerary.</h2>
+    </div>
+    <p>時間はモデルプランです。<br>交通状況や営業日によって調整してください。</p>
+  </div>
+
+  <div class="day-switch">
+    <button class="day-btn active" data-day="1">DAY 01</button>
+    <button class="day-btn" data-day="2">DAY 02</button>
+  </div>
+
+  <div class="day-content active" id="day1">
+    <div class="day-title">Town & Onsen Life <span style="font-size:13px;color:#888">｜町と温泉の暮らし</span></div>
+    <div class="timeline">
+      <div class="stop">
+        <div class="stop-time">10:00</div>
+        <div>
+          <h3>JR摩周駅に到着</h3>
+          <p>弟子屈町の玄関口から旅をスタート。駅周辺を歩きながら町の空気を感じよう。</p>
+          <div class="meta">START / 徒歩・タクシー移動</div>
+        </div>
+      </div>
+      <div class="stop">
+        <div class="stop-time">10:30</div>
+        <div>
+          <h3>摩周温泉エリアを散策</h3>
+          <p>温泉が身近にある町の暮らしを感じながら、足湯や周辺の風景を楽しむ。</p>
+          <div class="meta">TOWN WALK / 足湯など</div>
+          <button onclick="showSpot('onsen')">スポット詳細を見る →</button>
+        </div>
+      </div>
+      <div class="stop">
+        <div class="stop-time">12:00</div>
+        <div>
+          <h3>地元のお店でランチ</h3>
+          <p>地元食材を使った料理や、地域で親しまれているお店を訪ねる。</p>
+          <div class="meta">LOCAL FOOD / 昼食</div>
+        </div>
+      </div>
+      <div class="stop">
+        <div class="stop-time">13:30</div>
+        <div>
+          <h3>弟子屈町の歴史・文化に触れる</h3>
+          <p>地域の歴史や産業、自然と人々の関わりを知る時間。訪問可能な施設を事前に確認しよう。</p>
+          <div class="meta">CULTURE / 地域学習</div>
+        </div>
+      </div>
+      <div class="stop">
+        <div class="stop-time">15:30</div>
+        <div>
+          <h3>川湯温泉へ移動</h3>
+          <p>硫黄の香りが漂う温泉街へ。温泉街を散策しながら、独特の景観を楽しもう。</p>
+          <div class="meta">TAXI / 移動時間は要確認</div>
+          <button onclick="showSpot('kawayu')">スポット詳細を見る →</button>
+        </div>
+      </div>
+      <div class="stop">
+        <div class="stop-time">17:00</div>
+        <div>
+          <h3>温泉宿にチェックイン</h3>
+          <p>温泉に浸かり、地域の食材を使った夕食を味わう。町の夜をゆっくり楽しもう。</p>
+          <div class="meta">STAY / 温泉宿</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="day-content" id="day2">
+    <div class="day-title">Nature & Local Stories <span style="font-size:13px;color:#888">｜自然と地域の物語</span></div>
+    <div class="timeline">
+      <div class="stop">
+        <div class="stop-time">08:30</div>
+        <div>
+          <h3>温泉街の朝を散歩</h3>
+          <p>朝の静かな温泉街を歩き、温泉とともにある町の暮らしを感じる。</p>
+          <div class="meta">MORNING WALK</div>
+        </div>
+      </div>
+      <div class="stop">
+        <div class="stop-time">09:30</div>
+        <div>
+          <h3>硫黄山を訪れる</h3>
+          <p>噴気が立ち上る迫力の火山景観。自然のエネルギーと地域の歴史に触れる。</p>
+          <div class="meta">NATURE / 屋外散策</div>
+          <button onclick="showSpot('iot')">スポット詳細を見る →</button>
+        </div>
+      </div>
+      <div class="stop">
+        <div class="stop-time">11:00</div>
+        <div>
+          <h3>屈斜路湖エリアへ</h3>
+          <p>湖畔の景色を楽しみながら、湖とともにある地域の自然環境を知る。</p>
+          <div class="meta">TAXI / 湖畔散策</div>
+          <button onclick="showSpot('kussharo')">スポット詳細を見る →</button>
+        </div>
+      </div>
+      <div class="stop">
+        <div class="stop-time">12:30</div>
+        <div>
+          <h3>地域の食を楽しむランチ</h3>
+          <p>地元のお店で昼食。弟子屈ならではの味に出会おう。</p>
+          <div class="meta">LOCAL FOOD</div>
+        </div>
+      </div>
+      <div class="stop">
+        <div class="stop-time">14:00</div>
+        <div>
+          <h3>摩周湖を訪れる</h3>
+          <p>透明度の高い湖と、周囲の雄大な自然を眺める。弟子屈を代表する風景を目に焼き付けよう。</p>
+          <div class="meta">TAXI / 展望台</div>
+          <button onclick="showSpot('mashu')">スポット詳細を見る →</button>
+        </div>
+      </div>
+      <div class="stop">
+        <div class="stop-time">16:00</div>
+        <div>
+          <h3>JR摩周駅へ・旅の終わり</h3>
+          <p>2日間の出会いを振り返りながら帰路へ。</p>
+          <div class="meta">GO HOME / FINISH</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="map-section" id="map">
+  <div class="container">
+    <div class="section-heading">
+      <div>
+        <div class="eyebrow">EXPLORE THE TOWN</div>
+        <h2>Journey map.</h2>
+      </div>
+      <p>弟子屈町の主なエリア<br>位置関係をイメージした案内図</p>
+    </div>
+    <p class="map-note">地図上のスポットをクリックすると紹介が表示されます。※模式図であり、正確な縮尺・道路地図ではありません。</p>
+    <div class="map-wrap">
+      <svg class="map-svg" viewBox="0 0 800 570" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <pattern id="grass" width="30" height="30" patternUnits="userSpaceOnUse">
+            <circle cx="5" cy="5" r="1" fill="#d1d8c4"/>
+          </pattern>
+        </defs>
+        <rect width="800" height="570" fill="#e8ebdc"/>
+        <rect width="800" height="570" fill="url(#grass)"/>
+        <!-- Kussharo lake -->
+        <path d="M380 30 Q490 15 560 85 Q600 160 540 215 Q490 250 410 205 Q360 145 380 30Z" fill="#9dbdc0"/>
+        <text x="465" y="120" text-anchor="middle" fill="#fff" font-size="19" font-family="serif">Lake</text>
+        <text x="465" y="145" text-anchor="middle" fill="#fff" font-size="19" font-family="serif">Kussharo</text>
+        <!-- Mashu lake -->
+        <path d="M640 320 Q700 280 740 340 Q755 405 695 435 Q640 425 620 375Z" fill="#82aab0"/>
+        <text x="685" y="370" fill="#fff" font-size="14" text-anchor="middle">摩周湖</text>
+        <!-- Roads -->
+        <path d="M100 420 Q260 360 360 300 T480 210 T690 365" fill="none" stroke="#fff" stroke-width="13"/>
+        <path d="M100 420 Q260 360 360 300 T480 210 T690 365" fill="none" stroke="#d2b99a" stroke-width="2" stroke-dasharray="7 6"/>
+        <path d="M360 300 Q290 200 220 100" fill="none" stroke="#fff" stroke-width="10"/>
+        <!-- Town -->
+        <g fill="#d5c9a8">
+          <rect x="70" y="385" width="55" height="35" rx="3"/>
+          <rect x="135" y="365" width="45" height="35" rx="3"/>
+          <rect x="185" y="385" width="55" height="35" rx="3"/>
+          <rect x="100" y="430" width="45" height="30" rx="3"/>
+        </g>
+        <text x="145" y="480" text-anchor="middle" class="map-label">弟子屈市街地</text>
+        <text x="145" y="500" text-anchor="middle" class="map-sub">TESHIKAGA TOWN</text>
+        <!-- Spots -->
+        <g class="map-point" onclick="showSpot('onsen')">
+          <circle cx="145" cy="400" r="10" fill="#c77c52"/>
+          <text x="145" y="350" text-anchor="middle" class="map-label">摩周温泉</text>
+        </g>
+        <g class="map-point" onclick="showSpot('kawayu')">
+          <circle cx="360" cy="300" r="10" fill="#c77c52"/>
+          <text x="360" y="275" text-anchor="middle" class="map-label">川湯温泉</text>
+        </g>
+        <g class="map-point" onclick="showSpot('iot')">
+          <circle cx="420" cy="235" r="10" fill="#c77c52"/>
+          <text x="420" y="215" text-anchor="middle" class="map-label">硫黄山</text>
+        </g>
+        <g class="map-point" onclick="showSpot('kussharo')">
+          <circle cx="510" cy="180" r="10" fill="#c77c52"/>
+          <text x="570" y="180" class="map-label">屈斜路湖</text>
+        </g>
+        <g class="map-point" onclick="showSpot('mashu')">
+          <circle cx="680" cy="380" r="10" fill="#c77c52"/>
+          <text x="680" y="455" text-anchor="middle" class="map-label">摩周湖</text>
+        </g>
+        <!-- Decorative trees -->
+        <g fill="#8fa68b" opacity=".8">
+          <circle cx="270" cy="80" r="15"/><circle cx="295" cy="95" r="12"/>
+          <circle cx="310" cy="65" r="14"/><circle cx="575" cy="290" r="16"/>
+          <circle cx="600" cy="270" r="12"/><circle cx="250" cy="500" r="14"/>
+          <circle cx="275" cy="520" r="13"/><circle cx="760" cy="130" r="15"/>
+        </g>
+        <text x="400" y="550" text-anchor="middle" fill="#899385" font-size="11">HOKKAIDO / TESHIKAGA</text>
+      </svg>
+      <div class="map-legend">
+        <span><i class="dot" style="background:#c77c52"></i>旅のスポット</span>
+        <span>DAY 1：町・温泉エリア</span>
+        <span>DAY 2：湖・自然エリア</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section container" id="spots">
+  <div class="section-heading">
+    <div>
+      <div class="eyebrow">PLACES TO DISCOVER</div>
+      <h2>Local spots.</h2>
+    </div>
+    <p>この町の魅力に出会う場所</p>
+  </div>
+
+  <div class="spots-grid">
+    <article class="spot-card" onclick="showSpot('onsen')">
+      <img src="https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=700&q=80" alt="温泉">
+      <div class="spot-info">
+        <small>01 / TOWN LIFE</small>
+        <h3>摩周温泉</h3>
+        <p>温泉とともにある町の日常。</p>
+      </div>
+    </article>
+    <article class="spot-card" onclick="showSpot('kawayu')">
+      <img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=700&q=80" alt="川湯温泉">
+      <div class="spot-info">
+        <small>02 / ONSEN CULTURE</small>
+        <h3>川湯温泉</h3>
+        <p>火山とともに生きる温泉街。</p>
+      </div>
+    </article>
+    <article class="spot-card" onclick="showSpot('iot')">
+      <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=700&q=80" alt="山の風景">
+      <div class="spot-info">
+        <small>03 / NATURE</small>
+        <h3>硫黄山</h3>
+        <p>火山の息吹を間近に感じる。</p>
+      </div>
+    </article>
+    <article class="spot-card" onclick="showSpot('kussharo')">
+      <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=700&q=80" alt="湖">
+      <div class="spot-info">
+        <small>04 / LANDSCAPE</small>
+        <h3>屈斜路湖</h3>
+        <p>湖と自然に囲まれる時間。</p>
+      </div>
+    </article>
+    <article class="spot-card" onclick="showSpot('mashu')">
+      <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=700&q=80" alt="湖の絶景">
+      <div class="spot-info">
+        <small>05 / VIEWPOINT</small>
+        <h3>摩周湖</h3>
+        <p>神秘的な湖の景色に出会う。</p>
+      </div>
+    </article>
+    <article class="spot-card" onclick="showSpot('town')">
+      <img src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?auto=format&fit=crop&w=700&q=80" alt="街並み">
+      <div class="spot-info">
+        <small>06 / LOCAL LIFE</small>
+        <h3>弟子屈の町並み</h3>
+        <p>地域の人々が暮らす風景を歩く。</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="container section">
+  <div class="local-box">
+    <div>
+      <div class="eyebrow">A LITTLE MORE LOCAL</div>
+      <h2>観光の先に、<br>暮らしがある。</h2>
+      <p>
+        旅先で出会うお店の人との会話、温泉街の空気、
+        地元の食材を使った料理。
+        そんな小さな出会いが、その町を好きになるきっかけになる。
+      </p>
+      <p>予定を詰め込みすぎず、寄り道も楽しんでみよう。</p>
+    </div>
+    <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=900&q=80" alt="地域のお店">
+  </div>
+</section>
+
+<section class="section container">
+  <div class="section-heading">
+    <div>
+      <div class="eyebrow">TRAVEL NOTES</div>
+      <h2>Before you go.</h2>
+    </div>
+  </div>
+  <div class="tips">
+    <div class="tip">
+      <div class="eyebrow">01 / TRANSPORT</div>
+      <h3>移動手段を事前に確認</h3>
+      <p>弟子屈町内はスポット間の距離があるため、タクシーの事前予約や運行状況の確認がおすすめです。</p>
+    </div>
+    <div class="tip">
+      <div class="eyebrow">02 / SEASON</div>
+      <h3>季節に合った服装で</h3>
+      <p>夏でも朝晩は冷えることがあります。歩きやすい靴と羽織れる服を用意しましょう。</p>
+    </div>
+    <div class="tip">
+      <div class="eyebrow">03 / RESPECT</div>
+      <h3>地域の暮らしを大切に</h3>
+      <p>写真撮影や施設への訪問時はマナーを守り、地域の方への配慮を忘れずに。</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="eyebrow" style="color:#dba27c">YOUR JOURNEY STARTS HERE</div>
+    <div class="footer-title">See you in Teshikaga.</div>
+    <p>北海道・弟子屈町で、あなただけの旅を。</p>
+    <div class="footer-bottom">
+      TESHIKAGA LOCAL JOURNEY / MODEL COURSE<br>
+      ※本サイトは旅行イメージを紹介するモデルプランです。施設の営業状況・交通手段等は訪問前に公式情報をご確認ください。
+    </div>
+  </div>
+</footer>
+
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()">
+  <div class="modal-box">
+    <button class="close" onclick="closeModal()">×</button>
+    <img id="modalImage" src="" alt="">
+    <div class="modal-body">
+      <div class="eyebrow" id="modalCategory"></div>
+      <h2 id="modalTitle"></h2>
+      <p id="modalDescription"></p>
+      <p id="modalNote" style="font-size:11px;color:#9a795f"></p>
+    </div>
+  </div>
+</div>
+
+<script>
+const spots = {
+  onsen: {
+    title: '摩周温泉',
+    category: 'TOWN LIFE / ONSEN',
+    image: 'https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=900&q=80',
+    description: 'JR摩周駅周辺に広がる温泉エリア。温泉が日常の一部になっている弟子屈の暮らしを感じられます。足湯や温泉施設などを訪ね、地域の人々にとって温泉がどんな存在なのか想像してみましょう。',
+    note: '足湯・入浴施設の利用時間や営業状況は事前確認してください。'
+  },
+  kawayu: {
+    title: '川湯温泉',
+    category: 'ONSEN CULTURE',
+    image: 'https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=900&q=80',
+    description: '硫黄山の麓にある温泉街。強い酸性の温泉と火山の地熱が特徴です。温泉街の景観や湯けむりを眺めながら、自然とともにある地域の文化を感じてみましょう。',
+    note: '入浴施設・店舗の営業日を確認してから訪問しましょう。'
+  },
+  iot: {
+    title: '硫黄山',
+    category: 'NATURE / VOLCANO',
+    image: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=80',
+    description: '噴気孔から白い噴煙が立ち上る活火山。火山活動が温泉や地域の自然環境にどのような影響を与えているのか、現地の景色を通して考えることができます。',
+    note: '立入可能エリアや安全上の注意を現地案内で確認してください。'
+  },
+  kussharo: {
+    title: '屈斜路湖',
+    category: 'LANDSCAPE / LAKE',
+    image: 'https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=900&q=80',
+    description: '日本最大のカルデラ湖。湖畔には温泉が湧く場所もあり、自然と人の暮らしが近い距離で結びついています。湖畔を散策しながら、自然環境の豊かさを感じましょう。',
+    note: '湖畔の施設や飲食店は季節によって営業状況が異なります。'
+  },
+  mashu: {
+    title: '摩周湖',
+    category: 'VIEWPOINT / NATURE',
+    image: 'https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=900&q=80',
+    description: '透明度の高さで知られる神秘的な湖。周囲を急峻な外輪山に囲まれ、独特の景観が広がります。展望台から景色を眺め、弟子屈の自然のスケールを体感しましょう。',
+    note: '展望台へのアクセス、駐車料金、冬季の道路状況を確認してください。'
+  },
+  town: {
+    title: '弟子屈の町並み',
+    category: 'LOCAL LIFE',
+    image: 'https://images.unsplash.com/photo-1449824913935-59a10b8d2000?auto=format&fit=crop&w=900&q=80',
+    description: '町の中心部には地域のお店や暮らしの風景があります。観光スポットだけでは見えない、弟子屈の日常を感じながら歩いてみましょう。',
+    note: 'お店や施設を訪れる際は営業時間を確認し、地域の方への配慮を忘れずに。'
+  }
+};
+
+function showSpot(id) {
+  const spot = spots[id];
+  if (!spot) return;
+  document.getElementById('modalImage').src = spot.image;
+  document.getElementById('modalTitle').textContent = spot.title;
+  document.getElementById('modalCategory').textContent = spot.category;
+  document.getElementById('modalDescription').textContent = spot.description;
+  document.getElementById('modalNote').textContent = spot.note;
+  document.getElementById('modal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal() {
+  document.getElementById('modal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.querySelectorAll('.day-btn').forEach(button => {
+  button.addEventListener('click', () => {
+    document.querySelectorAll('.day-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.day-content').forEach(c => c.classList.remove('active'));
+    button.classList.add('active');
+    document.getElementById('day' + button.dataset.day).classList.add('active');
+  });
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape') closeModal();
+});
+</script>
+</body>
+</html>
