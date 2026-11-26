@@ -10,421 +10,505 @@
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
 
 :root {
-  --paper: #f5f1e8;
-  --ink: #283d38;
-  --green: #587568;
-  --sage: #a7b7a1;
-  --orange: #c77c52;
-  --blue: #9dbdc0;
-  --muted: #777b70;
-  --line: #d9d4c8;
+  --paper:#f5f1e8;
+  --ink:#283d38;
+  --green:#587568;
+  --sage:#a7b7a1;
+  --orange:#c77c52;
+  --blue:#9dbdc0;
+  --muted:#777b70;
+  --line:#d9d4c8;
 }
-
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
 body {
-  margin: 0;
-  background: var(--paper);
-  color: var(--ink);
-  font-family: 'Noto Sans JP', sans-serif;
-  line-height: 1.8;
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:'Noto Sans JP',sans-serif;
+  line-height:1.8;
 }
-a { color: inherit; text-decoration: none; }
-button { font: inherit; cursor: pointer; }
+a { color:inherit;text-decoration:none; }
+button { font:inherit;cursor:pointer; }
 
-.container {
-  width: min(1100px, 90%);
-  margin: auto;
-}
-
+.container { width:min(1100px,90%);margin:auto; }
 .eyebrow {
-  font-family: 'Playfair Display', serif;
-  letter-spacing: .18em;
-  text-transform: uppercase;
-  color: var(--orange);
-  font-size: 12px;
+  font-family:'Playfair Display',serif;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--orange);
+  font-size:12px;
 }
 
 header {
-  height: 75px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border-bottom: 1px solid var(--line);
-  padding: 0 5%;
+  height:75px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid var(--line);
+  padding:0 5%;
 }
 .logo {
-  font-family: 'Playfair Display', serif;
-  font-size: 20px;
-  letter-spacing: .08em;
-  font-weight: 700;
+  font-family:'Playfair Display',serif;
+  font-size:20px;
+  letter-spacing:.08em;
+  font-weight:700;
 }
-.logo span { color: var(--orange); }
-nav {
-  display: flex;
-  gap: 30px;
-  font-size: 12px;
-  color: var(--muted);
-}
-nav a:hover { color: var(--orange); }
+.logo span { color:var(--orange); }
+nav { display:flex;gap:25px;font-size:12px;color:var(--muted); }
+nav a:hover { color:var(--orange); }
 
 .hero {
-  min-height: 650px;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: center;
-  gap: 35px;
-  padding: 65px 0;
+  min-height:620px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  align-items:center;
+  gap:35px;
+  padding:65px 0;
 }
 .hero h1 {
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(52px, 7vw, 90px);
-  line-height: 1.04;
-  font-weight: 500;
-  margin: 20px 0;
-  letter-spacing: -.04em;
+  font-family:'Playfair Display',serif;
+  font-size:clamp(52px,7vw,90px);
+  line-height:1.04;
+  font-weight:500;
+  margin:20px 0;
+  letter-spacing:-.04em;
 }
-.hero h1 span {
-  color: var(--orange);
-  font-style: italic;
-}
-.hero-text {
-  font-size: 14px;
-  color: var(--muted);
-  max-width: 410px;
-}
+.hero h1 span { color:var(--orange);font-style:italic; }
+.hero-text { font-size:14px;color:var(--muted);max-width:410px; }
 .hero-image {
-  position: relative;
-  height: 470px;
-  overflow: hidden;
-  border-radius: 48% 48% 4px 4px;
-  background: #aabeb0;
+  position:relative;
+  height:470px;
+  overflow:hidden;
+  border-radius:48% 48% 4px 4px;
+  background:#aabeb0;
 }
-.hero-image img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
+.hero-image img { width:100%;height:100%;object-fit:cover; }
 .hero-tag {
-  position: absolute;
-  bottom: 25px;
-  left: -18px;
-  background: var(--paper);
-  padding: 15px 22px;
-  font-family: 'Playfair Display', serif;
-  font-size: 17px;
-  transform: rotate(-4deg);
-  box-shadow: 0 5px 20px #0001;
+  position:absolute;
+  bottom:25px;
+  left:-18px;
+  background:var(--paper);
+  padding:15px 22px;
+  font-family:'Playfair Display',serif;
+  font-size:17px;
+  transform:rotate(-4deg);
+  box-shadow:0 5px 20px #0001;
 }
 .hero-number {
-  font-family: 'Playfair Display', serif;
-  font-size: 13px;
-  letter-spacing: .1em;
-  color: var(--muted);
-  margin-top: 35px;
+  font-family:'Playfair Display',serif;
+  font-size:13px;
+  letter-spacing:.1em;
+  color:var(--muted);
+  margin-top:35px;
 }
 
 .intro {
-  background: var(--ink);
-  color: var(--paper);
-  padding: 75px 0;
-  text-align: center;
+  background:var(--ink);
+  color:var(--paper);
+  padding:75px 0;
+  text-align:center;
 }
 .intro h2 {
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(30px, 4vw, 47px);
-  font-weight: 500;
-  margin: 15px 0;
+  font-family:'Playfair Display',serif;
+  font-size:clamp(30px,4vw,47px);
+  font-weight:500;
+  margin:15px 0;
 }
 .intro p {
-  max-width: 650px;
-  margin: 20px auto 0;
-  color: #d2d9d1;
-  font-size: 14px;
+  max-width:650px;
+  margin:20px auto 0;
+  color:#d2d9d1;
+  font-size:14px;
 }
 
-.section { padding: 95px 0; }
+.section { padding:90px 0; }
 .section-heading {
-  display: flex;
-  justify-content: space-between;
-  align-items: end;
-  margin-bottom: 40px;
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  margin-bottom:40px;
 }
 .section-heading h2 {
-  font-family: 'Playfair Display', serif;
-  font-size: 43px;
-  font-weight: 500;
-  margin: 5px 0;
+  font-family:'Playfair Display',serif;
+  font-size:43px;
+  font-weight:500;
+  margin:5px 0;
 }
-.section-heading p {
-  font-size: 12px;
-  color: var(--muted);
-}
+.section-heading p { font-size:12px;color:var(--muted); }
 
-.day-switch {
-  display: flex;
-  gap: 12px;
-  margin-bottom: 35px;
-}
+.day-switch { display:flex;gap:12px;margin-bottom:35px; }
 .day-btn {
-  border: 1px solid var(--line);
-  background: transparent;
-  padding: 10px 25px;
-  color: var(--ink);
-  transition: .2s;
+  border:1px solid var(--line);
+  background:transparent;
+  padding:10px 25px;
+  color:var(--ink);
+  transition:.2s;
 }
-.day-btn.active, .day-btn:hover {
-  background: var(--ink);
-  color: white;
-}
-.day-title {
-  font-family: 'Playfair Display', serif;
-  font-size: 25px;
-  margin-bottom: 20px;
-}
-.day-content { display: none; }
-.day-content.active { display: block; }
+.day-btn.active,.day-btn:hover { background:var(--ink);color:white; }
+.day-title { font-family:'Playfair Display',serif;font-size:25px;margin-bottom:20px; }
+.day-content { display:none; }
+.day-content.active { display:block; }
 
 .timeline {
-  border-left: 1px solid var(--line);
-  margin-left: 12px;
-  padding-left: 30px;
+  border-left:1px solid var(--line);
+  margin-left:12px;
+  padding-left:30px;
 }
 .stop {
-  position: relative;
-  display: grid;
-  grid-template-columns: 130px 1fr;
-  gap: 25px;
-  padding: 0 0 42px;
+  position:relative;
+  display:grid;
+  grid-template-columns:130px 1fr;
+  gap:25px;
+  padding:0 0 42px;
 }
 .stop::before {
-  content: '';
-  position: absolute;
-  width: 11px;
-  height: 11px;
-  background: var(--orange);
-  border-radius: 50%;
-  left: -36px;
-  top: 8px;
+  content:'';
+  position:absolute;
+  width:11px;height:11px;
+  background:var(--orange);
+  border-radius:50%;
+  left:-36px;top:8px;
 }
-.stop-time {
-  font-family: 'Playfair Display', serif;
-  font-size: 18px;
-  color: var(--orange);
-}
-.stop h3 { margin: 0 0 5px; font-size: 19px; }
-.stop p { margin: 0; font-size: 13px; color: var(--muted); }
-.stop .meta {
-  font-size: 11px;
-  margin-top: 9px;
-  color: var(--green);
-}
+.stop-time { font-family:'Playfair Display',serif;font-size:18px;color:var(--orange); }
+.stop h3 { margin:0 0 5px;font-size:19px; }
+.stop p { margin:0;font-size:13px;color:var(--muted); }
+.stop .meta { font-size:11px;margin-top:9px;color:var(--green); }
 .stop button {
-  border: none;
-  background: none;
-  padding: 0;
-  color: var(--orange);
-  font-size: 12px;
-  margin-top: 8px;
+  border:none;background:none;padding:0;color:var(--orange);
+  font-size:12px;margin-top:8px;
 }
 
-.map-section {
-  background: #e9e8dc;
-  padding: 90px 0;
-}
-.map-section .section-heading { margin-bottom: 20px; }
-.map-note {
-  font-size: 12px;
-  color: var(--muted);
-  margin-bottom: 30px;
-}
+.map-section { background:#e9e8dc;padding:90px 0; }
+.map-section .section-heading { margin-bottom:20px; }
+.map-note { font-size:12px;color:var(--muted);margin-bottom:30px; }
 .map-wrap {
-  background: #f6f3e9;
-  padding: 15px;
-  border-radius: 5px;
-  box-shadow: 0 10px 35px #283d3810;
+  background:#f6f3e9;padding:15px;border-radius:5px;
+  box-shadow:0 10px 35px #283d3810;
 }
-.map-svg {
-  width: 100%;
-  display: block;
-  height: auto;
-}
-.map-label {
-  font-size: 13px;
-  font-weight: 600;
-  fill: #344a40;
-}
-.map-sub {
-  font-size: 10px;
-  fill: #68786b;
-}
-.map-point { cursor: pointer; }
-.map-point circle {
-  stroke: white;
-  stroke-width: 3;
-  transition: .2s;
-}
-.map-point:hover circle { r: 13; }
+.map-svg { width:100%;display:block;height:auto; }
+.map-label { font-size:13px;font-weight:600;fill:#344a40; }
+.map-sub { font-size:10px;fill:#68786b; }
+.map-point { cursor:pointer; }
+.map-point circle { stroke:white;stroke-width:3;transition:.2s; }
+.map-point:hover circle { r:13; }
 .map-legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 20px;
-  padding: 15px 10px 5px;
-  font-size: 11px;
-  color: var(--muted);
+  display:flex;flex-wrap:wrap;gap:20px;
+  padding:15px 10px 5px;font-size:11px;color:var(--muted);
 }
 .dot {
-  display: inline-block;
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  margin-right: 6px;
+  display:inline-block;width:9px;height:9px;
+  border-radius:50%;margin-right:6px;
 }
-.spots-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 25px;
-}
-.spot-card {
-  cursor: pointer;
-  transition: .25s;
-}
-.spot-card:hover { transform: translateY(-5px); }
-.spot-card img {
-  width: 100%;
-  aspect-ratio: 4/3;
-  object-fit: cover;
-}
-.spot-card .spot-info { padding: 15px 2px; }
-.spot-card small {
-  color: var(--orange);
-  font-size: 10px;
-  letter-spacing: .12em;
-}
-.spot-card h3 { font-size: 18px; margin: 5px 0; }
-.spot-card p { color: var(--muted); font-size: 12px; margin: 0; }
+
+.spots-grid { display:grid;grid-template-columns:repeat(3,1fr);gap:25px; }
+.spot-card { cursor:pointer;transition:.25s; }
+.spot-card:hover { transform:translateY(-5px); }
+.spot-card img { width:100%;aspect-ratio:4/3;object-fit:cover; }
+.spot-card .spot-info { padding:15px 2px; }
+.spot-card small { color:var(--orange);font-size:10px;letter-spacing:.12em; }
+.spot-card h3 { font-size:18px;margin:5px 0; }
+.spot-card p { color:var(--muted);font-size:12px;margin:0; }
 
 .local-box {
-  background: #e4e8df;
-  padding: 55px;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 40px;
-  align-items: center;
+  background:#e4e8df;padding:55px;
+  display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;
 }
 .local-box h2 {
-  font-family: 'Playfair Display', serif;
-  font-size: 38px;
-  line-height: 1.3;
-  font-weight: 500;
+  font-family:'Playfair Display',serif;font-size:38px;
+  line-height:1.3;font-weight:500;
 }
-.local-box p { font-size: 13px; color: #59695f; }
-.local-box img {
-  width: 100%;
-  height: 300px;
-  object-fit: cover;
+.local-box p { font-size:13px;color:#59695f; }
+.local-box img { width:100%;height:300px;object-fit:cover; }
+
+.tips { display:grid;grid-template-columns:repeat(3,1fr);gap:20px; }
+.tip { border-top:1px solid var(--line);padding-top:18px; }
+.tip h3 { font-size:15px; }
+.tip p { font-size:12px;color:var(--muted); }
+
+/* QUEST STAMP RALLY */
+.quest-section {
+  background:#283d38;
+  color:#f5f1e8;
+  padding:85px 0;
+  position:relative;
+  overflow:hidden;
+}
+.quest-section::before {
+  content:'✦';
+  position:absolute;
+  font-size:200px;
+  color:#ffffff08;
+  right:5%;top:-60px;
+}
+.quest-section .eyebrow { color:#e4ad83; }
+.quest-title {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(38px,6vw,62px);
+  line-height:1.1;
+  font-weight:500;
+  margin:12px 0;
+}
+.quest-description {
+  font-size:13px;
+  color:#d1d9d0;
+  max-width:600px;
+}
+.quest-progress {
+  margin:35px 0;
+  background:#ffffff12;
+  padding:25px;
+  border:1px solid #ffffff25;
+}
+.progress-top {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+}
+.progress-count {
+  font-family:'Playfair Display',serif;
+  font-size:30px;
+}
+.progress-track {
+  width:100%;
+  height:9px;
+  border-radius:20px;
+  background:#ffffff25;
+  margin-top:15px;
+  overflow:hidden;
+}
+.progress-fill {
+  width:0%;
+  height:100%;
+  background:#e3a77d;
+  border-radius:20px;
+  transition:width .5s;
+}
+.quest-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+}
+.quest-card {
+  background:#f5f1e8;
+  color:var(--ink);
+  padding:22px 18px;
+  min-height:225px;
+  position:relative;
+  display:flex;
+  flex-direction:column;
+}
+.quest-number {
+  font-family:'Playfair Display',serif;
+  font-size:12px;
+  color:var(--orange);
+  letter-spacing:.15em;
+}
+.quest-icon { font-size:34px;margin:12px 0 5px; }
+.quest-card h3 { font-size:16px;margin:3px 0; }
+.quest-card p { font-size:11px;color:var(--muted);margin:0 0 15px; }
+.quest-card button {
+  margin-top:auto;
+  border:1px solid var(--green);
+  background:transparent;
+  color:var(--green);
+  padding:9px 10px;
+  font-size:11px;
+  transition:.2s;
+}
+.quest-card button:hover { background:var(--green);color:white; }
+.quest-card.completed {
+  background:#e7e6d8;
+  outline:2px solid #d7a77c;
+  outline-offset:-5px;
+}
+.quest-card.completed button {
+  background:var(--green);
+  color:white;
+}
+.quest-card.completed::after {
+  content:'STAMP GET!';
+  position:absolute;
+  right:12px;
+  top:12px;
+  font-family:'Playfair Display',serif;
+  font-size:10px;
+  color:var(--orange);
+  border:1px solid var(--orange);
+  padding:3px 7px;
+  transform:rotate(5deg);
+}
+.quest-reset {
+  border:1px solid #ffffff60;
+  color:#f5f1e8;
+  background:transparent;
+  padding:8px 15px;
+  font-size:11px;
+  margin-top:25px;
+}
+.quest-reset:hover { background:#ffffff18; }
+.quest-complete {
+  display:none;
+  background:#f5f1e8;
+  color:var(--ink);
+  text-align:center;
+  padding:30px;
+  margin-top:25px;
+}
+.quest-complete.show { display:block;animation:pop .5s ease; }
+.quest-complete h3 {
+  font-family:'Playfair Display',serif;
+  font-size:30px;
+  margin:5px;
+  color:var(--orange);
+}
+.quest-complete p { font-size:13px; }
+@keyframes pop {
+  0% { transform:scale(.9);opacity:0; }
+  100% { transform:scale(1);opacity:1; }
 }
 
-.tips {
-  display: grid;
-  grid-template-columns: repeat(3,1fr);
-  gap: 20px;
+/* QUEST MODAL */
+.quest-modal {
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:200;
+  background:#15241edb;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
 }
-.tip {
-  border-top: 1px solid var(--line);
-  padding-top: 18px;
+.quest-modal.open { display:flex; }
+.quest-modal-box {
+  width:min(450px,100%);
+  background:var(--paper);
+  color:var(--ink);
+  padding:35px;
+  position:relative;
+  text-align:center;
+  animation:pop .3s ease;
 }
-.tip h3 { font-size: 15px; }
-.tip p { font-size: 12px; color: var(--muted); }
-
-footer {
-  background: var(--ink);
-  color: var(--paper);
-  padding: 65px 0 30px;
+.quest-modal-box .quest-icon { font-size:48px; }
+.quest-modal-box h2 {
+  font-family:'Playfair Display',serif;
+  font-size:28px;
+  margin:5px 0;
 }
-.footer-title {
-  font-family: 'Playfair Display', serif;
-  font-size: 38px;
+.quest-modal-box p { font-size:13px;color:var(--muted); }
+.quest-hint {
+  background:#e8e8dc;
+  padding:13px;
+  margin:20px 0;
+  font-size:12px;
 }
-footer p { font-size: 11px; color: #c0c9c0; }
-.footer-bottom {
-  margin-top: 50px;
-  padding-top: 20px;
-  border-top: 1px solid #ffffff30;
-  font-size: 10px;
-  color: #b8c3b8;
+.quest-action {
+  border:none;
+  background:var(--ink);
+  color:white;
+  padding:12px 25px;
+  width:100%;
+  font-size:13px;
+}
+.quest-action:hover { background:var(--green); }
+.quest-cancel {
+  border:none;background:transparent;
+  color:var(--muted);font-size:12px;
+  margin-top:12px;
+}
+.quest-modal-close {
+  position:absolute;right:12px;top:8px;
+  border:none;background:transparent;
+  font-size:25px;color:var(--muted);
 }
 
 .modal {
-  display: none;
-  position: fixed;
-  inset: 0;
-  background: #18241ed9;
-  z-index: 100;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
+  display:none;
+  position:fixed;
+  inset:0;
+  background:#18241ed9;
+  z-index:100;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
 }
-.modal.open { display: flex; }
+.modal.open { display:flex; }
 .modal-box {
-  background: var(--paper);
-  width: min(520px, 100%);
-  max-height: 90vh;
-  overflow-y: auto;
-  position: relative;
+  background:var(--paper);
+  width:min(520px,100%);
+  max-height:90vh;
+  overflow-y:auto;
+  position:relative;
 }
-.modal-box img {
-  width: 100%;
-  height: 240px;
-  object-fit: cover;
+.modal-box img { width:100%;height:240px;object-fit:cover; }
+.modal-body { padding:25px; }
+.modal-body h2 {
+  font-family:'Playfair Display',serif;
+  font-size:30px;margin:5px 0;
 }
-.modal-body { padding: 25px; }
-.modal-body h2 { font-family: 'Playfair Display',serif; font-size: 30px; margin: 5px 0; }
-.modal-body p { font-size: 13px; color: var(--muted); }
+.modal-body p { font-size:13px;color:var(--muted); }
 .close {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  border: none;
-  background: white;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  font-size: 20px;
+  position:absolute;top:12px;right:12px;
+  border:none;background:white;
+  width:36px;height:36px;border-radius:50%;
+  font-size:20px;
+}
+
+footer {
+  background:var(--ink);
+  color:var(--paper);
+  padding:65px 0 30px;
+}
+.footer-title {
+  font-family:'Playfair Display',serif;
+  font-size:38px;
+}
+footer p { font-size:11px;color:#c0c9c0; }
+.footer-bottom {
+  margin-top:50px;padding-top:20px;
+  border-top:1px solid #ffffff30;
+  font-size:10px;color:#b8c3b8;
 }
 .notice {
-  font-size: 10px;
-  color: var(--muted);
-  margin-top: 35px;
-  border-top: 1px solid var(--line);
-  padding-top: 15px;
+  font-size:10px;color:var(--muted);
+  margin-top:35px;border-top:1px solid var(--line);
+  padding-top:15px;
 }
 
 @media(max-width:700px) {
-  header { height: 65px; }
-  nav { gap: 12px; font-size: 10px; }
-  .logo { font-size: 16px; }
-  .hero {
-    grid-template-columns: 1fr;
-    padding: 50px 0;
-  }
-  .hero-image { height: 350px; margin: 0 10px; }
-  .hero h1 { font-size: 64px; }
-  .section { padding: 65px 0; }
-  .section-heading { display: block; }
-  .section-heading h2 { font-size: 35px; }
-  .stop { grid-template-columns: 75px 1fr; gap: 12px; }
-  .stop-time { font-size: 15px; }
-  .stop h3 { font-size: 16px; }
-  .spots-grid { grid-template-columns: 1fr 1fr; gap: 15px; }
-  .local-box { grid-template-columns: 1fr; padding: 30px; }
-  .local-box img { height: 220px; }
-  .tips { grid-template-columns: 1fr; }
-  .map-wrap { padding: 5px; }
-  .map-label { font-size: 15px; }
+  header { height:65px; }
+  nav { gap:10px;font-size:9px; }
+  .logo { font-size:16px; }
+  .hero { grid-template-columns:1fr;padding:50px 0; }
+  .hero-image { height:350px;margin:0 10px; }
+  .hero h1 { font-size:64px; }
+  .section { padding:65px 0; }
+  .section-heading { display:block; }
+  .section-heading h2 { font-size:35px; }
+  .stop { grid-template-columns:75px 1fr;gap:12px; }
+  .stop-time { font-size:15px; }
+  .stop h3 { font-size:16px; }
+  .spots-grid { grid-template-columns:1fr 1fr;gap:15px; }
+  .local-box { grid-template-columns:1fr;padding:30px; }
+  .local-box img { height:220px; }
+  .tips { grid-template-columns:1fr; }
+  .map-wrap { padding:5px; }
+  .map-label { font-size:15px; }
+  .quest-grid { grid-template-columns:1fr 1fr;gap:10px; }
+  .quest-card { padding:17px 12px;min-height:220px; }
+  .quest-card h3 { font-size:14px; }
+  .quest-card p { font-size:10px; }
+  .quest-icon { font-size:29px; }
+  .quest-progress { padding:18px; }
+}
+@media(max-width:390px) {
+  nav { gap:7px;font-size:8px; }
+  .quest-grid { grid-template-columns:1fr; }
 }
 </style>
 </head>
+
 <body>
 
 <header>
@@ -432,11 +516,14 @@ footer p { font-size: 11px; color: #c0c9c0; }
   <nav>
     <a href="#journey">JOURNEY</a>
     <a href="#map">MAP</a>
+    <a href="#quest">QUEST</a>
     <a href="#spots">SPOTS</a>
   </nav>
 </header>
 
 <main>
+
+<!-- HERO -->
 <section class="container hero">
   <div>
     <div class="eyebrow">A LOCAL JOURNEY IN HOKKAIDO</div>
@@ -454,6 +541,7 @@ footer p { font-size: 11px; color: #c0c9c0; }
   </div>
 </section>
 
+<!-- INTRO -->
 <section class="intro">
   <div class="container">
     <div class="eyebrow" style="color:#dba27c">NOT JUST SIGHTSEEING</div>
@@ -466,6 +554,7 @@ footer p { font-size: 11px; color: #c0c9c0; }
   </div>
 </section>
 
+<!-- ITINERARY -->
 <section class="section container" id="journey">
   <div class="section-heading">
     <div>
@@ -512,7 +601,7 @@ footer p { font-size: 11px; color: #c0c9c0; }
         <div class="stop-time">13:30</div>
         <div>
           <h3>弟子屈町の歴史・文化に触れる</h3>
-          <p>地域の歴史や産業、自然と人々の関わりを知る時間。訪問可能な施設を事前に確認しよう。</p>
+          <p>地域の歴史や産業、自然と人々の関わりを知る時間。</p>
           <div class="meta">CULTURE / 地域学習</div>
         </div>
       </div>
@@ -529,7 +618,7 @@ footer p { font-size: 11px; color: #c0c9c0; }
         <div class="stop-time">17:00</div>
         <div>
           <h3>温泉宿にチェックイン</h3>
-          <p>温泉に浸かり、地域の食材を使った夕食を味わう。町の夜をゆっくり楽しもう。</p>
+          <p>温泉に浸かり、地域の食材を使った夕食を味わう。</p>
           <div class="meta">STAY / 温泉宿</div>
         </div>
       </div>
@@ -577,7 +666,7 @@ footer p { font-size: 11px; color: #c0c9c0; }
         <div class="stop-time">14:00</div>
         <div>
           <h3>摩周湖を訪れる</h3>
-          <p>透明度の高い湖と、周囲の雄大な自然を眺める。弟子屈を代表する風景を目に焼き付けよう。</p>
+          <p>透明度の高い湖と、周囲の雄大な自然を眺める。</p>
           <div class="meta">TAXI / 展望台</div>
           <button onclick="showSpot('mashu')">スポット詳細を見る →</button>
         </div>
@@ -594,6 +683,7 @@ footer p { font-size: 11px; color: #c0c9c0; }
   </div>
 </section>
 
+<!-- MAP -->
 <section class="map-section" id="map">
   <div class="container">
     <div class="section-heading">
@@ -604,6 +694,7 @@ footer p { font-size: 11px; color: #c0c9c0; }
       <p>弟子屈町の主なエリア<br>位置関係をイメージした案内図</p>
     </div>
     <p class="map-note">地図上のスポットをクリックすると紹介が表示されます。※模式図であり、正確な縮尺・道路地図ではありません。</p>
+
     <div class="map-wrap">
       <svg class="map-svg" viewBox="0 0 800 570" xmlns="http://www.w3.org/2000/svg">
         <defs>
@@ -613,18 +704,14 @@ footer p { font-size: 11px; color: #c0c9c0; }
         </defs>
         <rect width="800" height="570" fill="#e8ebdc"/>
         <rect width="800" height="570" fill="url(#grass)"/>
-        <!-- Kussharo lake -->
         <path d="M380 30 Q490 15 560 85 Q600 160 540 215 Q490 250 410 205 Q360 145 380 30Z" fill="#9dbdc0"/>
         <text x="465" y="120" text-anchor="middle" fill="#fff" font-size="19" font-family="serif">Lake</text>
         <text x="465" y="145" text-anchor="middle" fill="#fff" font-size="19" font-family="serif">Kussharo</text>
-        <!-- Mashu lake -->
         <path d="M640 320 Q700 280 740 340 Q755 405 695 435 Q640 425 620 375Z" fill="#82aab0"/>
         <text x="685" y="370" fill="#fff" font-size="14" text-anchor="middle">摩周湖</text>
-        <!-- Roads -->
         <path d="M100 420 Q260 360 360 300 T480 210 T690 365" fill="none" stroke="#fff" stroke-width="13"/>
         <path d="M100 420 Q260 360 360 300 T480 210 T690 365" fill="none" stroke="#d2b99a" stroke-width="2" stroke-dasharray="7 6"/>
         <path d="M360 300 Q290 200 220 100" fill="none" stroke="#fff" stroke-width="10"/>
-        <!-- Town -->
         <g fill="#d5c9a8">
           <rect x="70" y="385" width="55" height="35" rx="3"/>
           <rect x="135" y="365" width="45" height="35" rx="3"/>
@@ -633,7 +720,6 @@ footer p { font-size: 11px; color: #c0c9c0; }
         </g>
         <text x="145" y="480" text-anchor="middle" class="map-label">弟子屈市街地</text>
         <text x="145" y="500" text-anchor="middle" class="map-sub">TESHIKAGA TOWN</text>
-        <!-- Spots -->
         <g class="map-point" onclick="showSpot('onsen')">
           <circle cx="145" cy="400" r="10" fill="#c77c52"/>
           <text x="145" y="350" text-anchor="middle" class="map-label">摩周温泉</text>
@@ -654,7 +740,6 @@ footer p { font-size: 11px; color: #c0c9c0; }
           <circle cx="680" cy="380" r="10" fill="#c77c52"/>
           <text x="680" y="455" text-anchor="middle" class="map-label">摩周湖</text>
         </g>
-        <!-- Decorative trees -->
         <g fill="#8fa68b" opacity=".8">
           <circle cx="270" cy="80" r="15"/><circle cx="295" cy="95" r="12"/>
           <circle cx="310" cy="65" r="14"/><circle cx="575" cy="290" r="16"/>
@@ -672,6 +757,102 @@ footer p { font-size: 11px; color: #c0c9c0; }
   </div>
 </section>
 
+<!-- QUEST STAMP RALLY -->
+<section class="quest-section" id="quest">
+  <div class="container">
+    <div class="eyebrow">SPECIAL ADVENTURE / STAMP RALLY</div>
+    <h2 class="quest-title">TESHIKAGA<br>QUEST.</h2>
+    <p class="quest-description">
+      弟子屈の町に隠された6つのクエストに挑戦しよう。<br>
+      それぞれの場所で、地域の暮らしや文化を発見できたらスタンプをGET！<br>
+      すべてのスタンプを集めて、弟子屈マスターを目指そう。
+    </p>
+
+    <div class="quest-progress">
+      <div class="progress-top">
+        <div>
+          <div class="eyebrow" style="color:#e4ad83">YOUR COLLECTION</div>
+          <div style="font-size:13px">獲得したスタンプ</div>
+        </div>
+        <div class="progress-count">
+          <span id="stampCount">0</span><span style="font-size:16px"> / 6</span>
+        </div>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <div id="progressMessage" style="font-size:11px;color:#d1d9d0;margin-top:12px">
+        さあ、最初のクエストに出発しよう！
+      </div>
+    </div>
+
+    <div class="quest-grid" id="questGrid">
+
+      <article class="quest-card" id="card-onsen">
+        <div class="quest-number">QUEST 01</div>
+        <div class="quest-icon">♨️</div>
+        <h3>温泉文化を発見せよ！</h3>
+        <p>摩周温泉エリアを歩いて、温泉が地域の暮らしにどう関わっているか考えてみよう。</p>
+        <button onclick="openQuest('onsen')">クエストに挑戦 →</button>
+      </article>
+
+      <article class="quest-card" id="card-kawayu">
+        <div class="quest-number">QUEST 02</div>
+        <div class="quest-icon">🌋</div>
+        <h3>火山の恵みを探せ！</h3>
+        <p>川湯温泉を訪れ、火山と温泉のつながりを発見しよう。</p>
+        <button onclick="openQuest('kawayu')">クエストに挑戦 →</button>
+      </article>
+
+      <article class="quest-card" id="card-iot">
+        <div class="quest-number">QUEST 03</div>
+        <div class="quest-icon">🌫️</div>
+        <h3>大地の息吹を感じよ！</h3>
+        <p>硫黄山の噴気を観察。火山のエネルギーを感じてみよう。</p>
+        <button onclick="openQuest('iot')">クエストに挑戦 →</button>
+      </article>
+
+      <article class="quest-card" id="card-kussharo">
+        <div class="quest-number">QUEST 04</div>
+        <div class="quest-icon">🏞️</div>
+        <h3>湖の秘密を探れ！</h3>
+        <p>屈斜路湖を眺め、湖と地域の暮らしのつながりを考えよう。</p>
+        <button onclick="openQuest('kussharo')">クエストに挑戦 →</button>
+      </article>
+
+      <article class="quest-card" id="card-mashu">
+        <div class="quest-number">QUEST 05</div>
+        <div class="quest-icon">💎</div>
+        <h3>神秘の湖を目撃せよ！</h3>
+        <p>摩周湖の景色を観察。自然がつくり出した風景を記録しよう。</p>
+        <button onclick="openQuest('mashu')">クエストに挑戦 →</button>
+      </article>
+
+      <article class="quest-card" id="card-town">
+        <div class="quest-number">QUEST 06</div>
+        <div class="quest-icon">🏡</div>
+        <h3>町の日常を見つけよ！</h3>
+        <p>町のお店や風景を観察。弟子屈ならではの日常をひとつ発見しよう。</p>
+        <button onclick="openQuest('town')">クエストに挑戦 →</button>
+      </article>
+
+    </div>
+
+    <div class="quest-complete" id="questComplete">
+      <div style="font-size:42px">🏆 ✨ 🎉</div>
+      <h3>QUEST COMPLETE!</h3>
+      <p>おめでとう！6つのスタンプをすべて集めました！<br>
+      あなたは今日から弟子屈マスターです。</p>
+    </div>
+
+    <button class="quest-reset" onclick="resetQuest()">スタンプをリセットする ↻</button>
+    <p style="font-size:10px;color:#b9c8bb;margin-top:15px">
+      ※スタンプはこのブラウザに保存されます。実際の現地訪問を確認する機能ではありません。
+    </p>
+  </div>
+</section>
+
+<!-- SPOTS -->
 <section class="section container" id="spots">
   <div class="section-heading">
     <div>
@@ -699,7 +880,7 @@ footer p { font-size: 11px; color: #c0c9c0; }
       </div>
     </article>
     <article class="spot-card" onclick="showSpot('iot')">
-      <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=700&q=80" alt="山の風景">
+      <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=700&q=80" alt="山">
       <div class="spot-info">
         <small>03 / NATURE</small>
         <h3>硫黄山</h3>
@@ -733,6 +914,7 @@ footer p { font-size: 11px; color: #c0c9c0; }
   </div>
 </section>
 
+<!-- LOCAL STORY -->
 <section class="container section">
   <div class="local-box">
     <div>
@@ -749,6 +931,7 @@ footer p { font-size: 11px; color: #c0c9c0; }
   </div>
 </section>
 
+<!-- TRAVEL NOTES -->
 <section class="section container">
   <div class="section-heading">
     <div>
@@ -788,6 +971,7 @@ footer p { font-size: 11px; color: #c0c9c0; }
   </div>
 </footer>
 
+<!-- SPOT DETAIL MODAL -->
 <div class="modal" id="modal" onclick="if(event.target===this)closeModal()">
   <div class="modal-box">
     <button class="close" onclick="closeModal()">×</button>
@@ -801,78 +985,276 @@ footer p { font-size: 11px; color: #c0c9c0; }
   </div>
 </div>
 
+<!-- QUEST CHALLENGE MODAL -->
+<div class="quest-modal" id="questModal">
+  <div class="quest-modal-box">
+    <button class="quest-modal-close" onclick="closeQuest()">×</button>
+    <div class="eyebrow" id="questModalNumber">QUEST 01</div>
+    <div class="quest-icon" id="questModalIcon">♨️</div>
+    <h2 id="questModalTitle">クエスト</h2>
+    <p id="questModalDescription"></p>
+    <div class="quest-hint" id="questModalHint"></div>
+    <button class="quest-action" id="questCompleteButton" onclick="completeQuest()">
+      このクエストをクリア！ スタンプGET
+    </button>
+    <button class="quest-cancel" onclick="closeQuest()">あとで挑戦する</button>
+  </div>
+</div>
+
 <script>
+/* SPOT DATA */
 const spots = {
-  onsen: {
-    title: '摩周温泉',
-    category: 'TOWN LIFE / ONSEN',
-    image: 'https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=900&q=80',
-    description: 'JR摩周駅周辺に広がる温泉エリア。温泉が日常の一部になっている弟子屈の暮らしを感じられます。足湯や温泉施設などを訪ね、地域の人々にとって温泉がどんな存在なのか想像してみましょう。',
-    note: '足湯・入浴施設の利用時間や営業状況は事前確認してください。'
+  onsen:{
+    title:'摩周温泉',
+    category:'TOWN LIFE / ONSEN',
+    image:'https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=900&q=80',
+    description:'JR摩周駅周辺に広がる温泉エリア。温泉が日常の一部になっている弟子屈の暮らしを感じられます。足湯や温泉施設などを訪ね、地域の人々にとって温泉がどんな存在なのか想像してみましょう。',
+    note:'足湯・入浴施設の利用時間や営業状況は事前確認してください。'
   },
-  kawayu: {
-    title: '川湯温泉',
-    category: 'ONSEN CULTURE',
-    image: 'https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=900&q=80',
-    description: '硫黄山の麓にある温泉街。強い酸性の温泉と火山の地熱が特徴です。温泉街の景観や湯けむりを眺めながら、自然とともにある地域の文化を感じてみましょう。',
-    note: '入浴施設・店舗の営業日を確認してから訪問しましょう。'
+  kawayu:{
+    title:'川湯温泉',
+    category:'ONSEN CULTURE',
+    image:'https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=900&q=80',
+    description:'硫黄山の麓にある温泉街。強い酸性の温泉と火山の地熱が特徴です。温泉街の景観や湯けむりを眺めながら、自然とともにある地域の文化を感じてみましょう。',
+    note:'入浴施設・店舗の営業日を確認してから訪問しましょう。'
   },
-  iot: {
-    title: '硫黄山',
-    category: 'NATURE / VOLCANO',
-    image: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=80',
-    description: '噴気孔から白い噴煙が立ち上る活火山。火山活動が温泉や地域の自然環境にどのような影響を与えているのか、現地の景色を通して考えることができます。',
-    note: '立入可能エリアや安全上の注意を現地案内で確認してください。'
+  iot:{
+    title:'硫黄山',
+    category:'NATURE / VOLCANO',
+    image:'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=80',
+    description:'噴気孔から白い噴煙が立ち上る活火山。火山活動が温泉や地域の自然環境にどのような影響を与えているのか、現地の景色を通して考えることができます。',
+    note:'立入可能エリアや安全上の注意を現地案内で確認してください。'
   },
-  kussharo: {
-    title: '屈斜路湖',
-    category: 'LANDSCAPE / LAKE',
-    image: 'https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=900&q=80',
-    description: '日本最大のカルデラ湖。湖畔には温泉が湧く場所もあり、自然と人の暮らしが近い距離で結びついています。湖畔を散策しながら、自然環境の豊かさを感じましょう。',
-    note: '湖畔の施設や飲食店は季節によって営業状況が異なります。'
+  kussharo:{
+    title:'屈斜路湖',
+    category:'LANDSCAPE / LAKE',
+    image:'https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=900&q=80',
+    description:'日本最大のカルデラ湖。湖畔には温泉が湧く場所もあり、自然と人の暮らしが近い距離で結びついています。湖畔を散策しながら、自然環境の豊かさを感じましょう。',
+    note:'湖畔の施設や飲食店は季節によって営業状況が異なります。'
   },
-  mashu: {
-    title: '摩周湖',
-    category: 'VIEWPOINT / NATURE',
-    image: 'https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=900&q=80',
-    description: '透明度の高さで知られる神秘的な湖。周囲を急峻な外輪山に囲まれ、独特の景観が広がります。展望台から景色を眺め、弟子屈の自然のスケールを体感しましょう。',
-    note: '展望台へのアクセス、駐車料金、冬季の道路状況を確認してください。'
+  mashu:{
+    title:'摩周湖',
+    category:'VIEWPOINT / NATURE',
+    image:'https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=900&q=80',
+    description:'透明度の高さで知られる神秘的な湖。周囲を急峻な外輪山に囲まれ、独特の景観が広がります。展望台から景色を眺め、弟子屈の自然のスケールを体感しましょう。',
+    note:'展望台へのアクセス、駐車料金、冬季の道路状況を確認してください。'
   },
-  town: {
-    title: '弟子屈の町並み',
-    category: 'LOCAL LIFE',
-    image: 'https://images.unsplash.com/photo-1449824913935-59a10b8d2000?auto=format&fit=crop&w=900&q=80',
-    description: '町の中心部には地域のお店や暮らしの風景があります。観光スポットだけでは見えない、弟子屈の日常を感じながら歩いてみましょう。',
-    note: 'お店や施設を訪れる際は営業時間を確認し、地域の方への配慮を忘れずに。'
+  town:{
+    title:'弟子屈の町並み',
+    category:'LOCAL LIFE',
+    image:'https://images.unsplash.com/photo-1449824913935-59a10b8d2000?auto=format&fit=crop&w=900&q=80',
+    description:'町の中心部には地域のお店や暮らしの風景があります。観光スポットだけでは見えない、弟子屈の日常を感じながら歩いてみましょう。',
+    note:'お店や施設を訪れる際は営業時間を確認し、地域の方への配慮を忘れずに。'
   }
 };
 
 function showSpot(id) {
-  const spot = spots[id];
-  if (!spot) return;
-  document.getElementById('modalImage').src = spot.image;
-  document.getElementById('modalTitle').textContent = spot.title;
-  document.getElementById('modalCategory').textContent = spot.category;
-  document.getElementById('modalDescription').textContent = spot.description;
-  document.getElementById('modalNote').textContent = spot.note;
+  const spot=spots[id];
+  if(!spot)return;
+  document.getElementById('modalImage').src=spot.image;
+  document.getElementById('modalTitle').textContent=spot.title;
+  document.getElementById('modalCategory').textContent=spot.category;
+  document.getElementById('modalDescription').textContent=spot.description;
+  document.getElementById('modalNote').textContent=spot.note;
   document.getElementById('modal').classList.add('open');
-  document.body.style.overflow = 'hidden';
+  document.body.style.overflow='hidden';
 }
 function closeModal() {
   document.getElementById('modal').classList.remove('open');
-  document.body.style.overflow = '';
+  document.body.style.overflow='';
 }
-document.querySelectorAll('.day-btn').forEach(button => {
-  button.addEventListener('click', () => {
-    document.querySelectorAll('.day-btn').forEach(b => b.classList.remove('active'));
-    document.querySelectorAll('.day-content').forEach(c => c.classList.remove('active'));
+
+/* ITINERARY SWITCH */
+document.querySelectorAll('.day-btn').forEach(button=>{
+  button.addEventListener('click',()=>{
+    document.querySelectorAll('.day-btn').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('.day-content').forEach(c=>c.classList.remove('active'));
     button.classList.add('active');
-    document.getElementById('day' + button.dataset.day).classList.add('active');
+    document.getElementById('day'+button.dataset.day).classList.add('active');
   });
 });
-document.addEventListener('keydown', event => {
-  if (event.key === 'Escape') closeModal();
+
+/* QUEST DATA */
+const quests={
+  onsen:{
+    number:'QUEST 01',
+    icon:'♨️',
+    title:'温泉文化を発見せよ！',
+    description:'摩周温泉エリアを歩いて、温泉が地域の暮らしにどう関わっているか考えてみよう。',
+    hint:'MISSION：温泉が地域の人々にとってどんな存在なのか、ひとつ発見してみよう！'
+  },
+  kawayu:{
+    number:'QUEST 02',
+    icon:'🌋',
+    title:'火山の恵みを探せ！',
+    description:'川湯温泉を訪れ、火山と温泉のつながりを発見しよう。',
+    hint:'MISSION：温泉街の景色や香りを観察して、火山とのつながりを考えてみよう！'
+  },
+  iot:{
+    number:'QUEST 03',
+    icon:'🌫️',
+    title:'大地の息吹を感じよ！',
+    description:'硫黄山の噴気を観察。火山のエネルギーを感じてみよう。',
+    hint:'MISSION：安全な見学エリアから噴気を観察し、気づいたことを記録しよう！'
+  },
+  kussharo:{
+    number:'QUEST 04',
+    icon:'🏞️',
+    title:'湖の秘密を探れ！',
+    description:'屈斜路湖を眺め、湖と地域の暮らしのつながりを考えよう。',
+    hint:'MISSION：湖の周辺で、人々の暮らしや自然との関わりをひとつ見つけよう！'
+  },
+  mashu:{
+    number:'QUEST 05',
+    icon:'💎',
+    title:'神秘の湖を目撃せよ！',
+    description:'摩周湖の景色を観察。自然がつくり出した風景を記録しよう。',
+    hint:'MISSION：摩周湖を眺めて、お気に入りの景色や気づきを写真・メモに残そう！'
+  },
+  town:{
+    number:'QUEST 06',
+    icon:'🏡',
+    title:'町の日常を見つけよ！',
+    description:'町のお店や風景を観察。弟子屈ならではの日常をひとつ発見しよう。',
+    hint:'MISSION：町を歩いて、弟子屈らしいと思ったものをひとつ見つけよう！'
+  }
+};
+
+/* STAMP STORAGE */
+const STORAGE_KEY='teshikagaQuestStamps';
+let completedQuests=[];
+let currentQuest=null;
+
+function loadQuestProgress(){
+  try {
+    const saved=localStorage.getItem(STORAGE_KEY);
+    completedQuests=saved?JSON.parse(saved):[];
+    if(!Array.isArray(completedQuests))completedQuests=[];
+    completedQuests=completedQuests.filter(id=>quests[id]);
+  } catch(error) {
+    completedQuests=[];
+  }
+  updateQuestDisplay();
+}
+
+function saveQuestProgress(){
+  try {
+    localStorage.setItem(STORAGE_KEY,JSON.stringify(completedQuests));
+  } catch(error) {
+    console.warn('スタンプを保存できませんでした。',error);
+  }
+}
+
+function updateQuestDisplay(){
+  const count=completedQuests.length;
+  const percent=(count/6)*100;
+
+  document.getElementById('stampCount').textContent=count;
+  document.getElementById('progressFill').style.width=percent+'%';
+
+  let message='さあ、最初のクエストに出発しよう！';
+  if(count===1)message='いい調子！冒険が始まったね！';
+  if(count>=2&&count<=3)message='順調に進んでいるよ！次の発見へ！';
+  if(count>=4&&count<=5)message='あと少し！コンプリートまで頑張ろう！';
+  if(count===6)message='すべてのクエストを達成！おめでとう！';
+
+  document.getElementById('progressMessage').textContent=message;
+
+  Object.keys(quests).forEach(id=>{
+    const card=document.getElementById('card-'+id);
+    const button=card.querySelector('button');
+
+    if(completedQuests.includes(id)){
+      card.classList.add('completed');
+      button.textContent='✓ スタンプ獲得済み';
+    } else {
+      card.classList.remove('completed');
+      button.textContent='クエストに挑戦 →';
+    }
+  });
+
+  document.getElementById('questComplete').classList.toggle('show',count===6);
+}
+
+/* OPEN QUEST */
+function openQuest(id){
+  const quest=quests[id];
+  if(!quest)return;
+
+  if(completedQuests.includes(id)){
+    alert('このクエストのスタンプは、すでに獲得しています！');
+    return;
+  }
+
+  currentQuest=id;
+  document.getElementById('questModalNumber').textContent=quest.number;
+  document.getElementById('questModalIcon').textContent=quest.icon;
+  document.getElementById('questModalTitle').textContent=quest.title;
+  document.getElementById('questModalDescription').textContent=quest.description;
+  document.getElementById('questModalHint').textContent=quest.hint;
+
+  document.getElementById('questModal').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+
+/* COMPLETE QUEST */
+function completeQuest(){
+  if(!currentQuest)return;
+
+  if(!completedQuests.includes(currentQuest)){
+    completedQuests.push(currentQuest);
+    saveQuestProgress();
+    updateQuestDisplay();
+  }
+
+  const quest=quests[currentQuest];
+  document.getElementById('questModalIcon').textContent='🎉';
+  document.getElementById('questModalTitle').textContent='STAMP GET!';
+  document.getElementById('questModalDescription').textContent=
+    '「'+quest.title+'」をクリアしました！';
+  document.getElementById('questModalHint').textContent=
+    '新しいスタンプを獲得！次のクエストにも挑戦してみよう。';
+
+  document.getElementById('questCompleteButton').textContent='スタンプを確認する';
+  document.getElementById('questCompleteButton').onclick=()=>{
+    closeQuest();
+    document.getElementById('quest').scrollIntoView({behavior:'smooth'});
+  };
+
+  // 完了後は次回表示時のボタンを元に戻す
+  setTimeout(()=>{
+    const button=document.getElementById('questCompleteButton');
+    button.onclick=completeQuest;
+    button.textContent='このクエストをクリア！ スタンプGET';
+  },100);
+}
+
+/* CLOSE QUEST */
+function closeQuest(){
+  document.getElementById('questModal').classList.remove('open');
+  document.body.style.overflow='';
+  currentQuest=null;
+}
+
+/* RESET */
+function resetQuest(){
+  if(!confirm('獲得したスタンプをすべてリセットしますか？'))return;
+
+  completedQuests=[];
+  saveQuestProgress();
+  updateQuestDisplay();
+}
+
+/* KEYBOARD */
+document.addEventListener('keydown',event=>{
+  if(event.key==='Escape'){
+    closeModal();
+    closeQuest();
+  }
 });
+
+/* INITIALIZE */
+loadQuestProgress();
 </script>
 </body>
 </html>
